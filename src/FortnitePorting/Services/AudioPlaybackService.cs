@@ -8,7 +8,7 @@ public class AudioPlaybackService(SettingsService settings) : IService
 {
     public int DeviceIndex => settings.Application.AudioDeviceIndex;
 
-    public float Volume => settings.Application.Volume;
+    public float Volume => 1.0f;
 
     public DirectSoundDeviceInfo[] Devices => DirectSoundOut.Devices.ToArray()[1..];
 
