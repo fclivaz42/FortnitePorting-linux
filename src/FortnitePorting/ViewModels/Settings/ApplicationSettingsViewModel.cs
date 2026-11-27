@@ -47,16 +47,6 @@ public partial class ApplicationSettingsViewModel : SettingsViewModelBase
 
     [ObservableProperty] private int _audioDeviceIndex = 0;
     [ObservableProperty] private RadioPlaylistSerializeData[] _playlists = [];
-    [ObservableProperty, NotifyPropertyChangedFor(nameof(VolumeIconKind))] private float _volume = 1.0f;
-
-    [JsonIgnore]
-    public MaterialIconKind VolumeIconKind => Volume switch
-    {
-        0.0f => MaterialIconKind.VolumeMute,
-        < 0.3f => MaterialIconKind.VolumeLow,
-        < 0.66f => MaterialIconKind.VolumeMedium,
-        _ => MaterialIconKind.VolumeHigh
-    };
 
     [ObservableProperty] private FPVersion _lastOnlineVersion = Globals.Version;
 
@@ -83,9 +73,6 @@ public partial class ApplicationSettingsViewModel : SettingsViewModelBase
     public string AssetPath => UseAssetsPath && Directory.Exists(AssetsPath) ? AssetsPath : App.AssetsFolder.FullName;
     
     [JsonIgnore]
-    public DirectSoundDeviceInfo[] AudioDevices => Audio.Devices;
-
-    [JsonIgnore]
     public EExportType[] AssetTypes => Enum.GetValues<EExportType>().Where(type => !type.IsDisabled && type.IsAssetType).ToArray();
 
     public async Task BrowseAppDataPath()
@@ -103,13 +90,6 @@ public partial class ApplicationSettingsViewModel : SettingsViewModelBase
         if (!ReferenceEquals(this, AppSettings.Application)) return;
 
         Audio.NotifyOutputDeviceChanged();
-    }
-
-    partial void OnVolumeChanged(float value)
-    {
-        if (!ReferenceEquals(this, AppSettings.Application)) return;
-
-        Audio.NotifyVolumeChanged();
     }
 
     partial void OnMaxParallelIconLoadsChanged(int value)
