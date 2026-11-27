@@ -239,22 +239,7 @@
                                                 Width="{Binding Settings.Application.AssetScale, 
                                                         Converter={StaticResource Scale}, ConverterParameter='64'}"
                                                 Spacing="4"
-                                                ToolTip.Placement="TopEdgeAlignedLeft"
-                                                ToolTip.VerticalOffset="-4">  
-                                                <ToolTip.Tip>
-                                                    <StackPanel Spacing="{ext:Space 0.5}" Margin="{ext:Space 0.5}"
-                                                                Width="220"
-                                                                HorizontalAlignment="Left">
-                                                        <TextBlock Text="{Binding CreationData.DisplayName}"
-                                                                   HorizontalAlignment="Left" />
-                                                        <TextBlock Text="{Binding CreationData.ID}"
-                                                                   Classes="TextFillColorSecondaryBrush"
-                                                                   HorizontalAlignment="Left" />
-                                                        
-                                                        <assetControls:AssetVideoPreview Width="220"
-                                                                                   CosmeticId="{Binding CreationData.ID}" />
-                                                    </StackPanel>
-                                                </ToolTip.Tip>
+                                                >
                                                 <Grid>
                                                     <Border ClipToBounds="True" CornerRadius="8" Background="Transparent"
                                                             Width="{Binding Settings.Application.AssetScale, 
