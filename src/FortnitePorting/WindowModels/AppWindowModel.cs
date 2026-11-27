@@ -109,30 +109,6 @@ public partial class AppWindowModel(
 
     public async Task CheckForUpdate()
     {
-        if (Globals.IsDevBuild) return;
-
-        var repositoryInfo = await _api.FortnitePorting.Repository();
-        var newestVersion = repositoryInfo?.Versions.MaxBy(version => version.UploadTime);
-        if (newestVersion is null || newestVersion.Version <= Globals.Version) return;
-
-        UpdateVersion = newestVersion;
-
-        if (DateTime.Today > newestVersion.UploadTime.AddDays(6))
-        {
-            var outOfDateDays = DateTime.Today - newestVersion.UploadTime;
-            _info.Dialog($"Update {newestVersion.Version}", $"Your Fortnite Porting is {outOfDateDays.Days} days out of date, please consider updating.", buttons: [
-                new DialogButton
-                {
-                    Text = "Update",
-                    IsPrimary = true,
-                    Action = () => TaskService.Run(Update)
-                },
-                new DialogButton
-                {
-                    Text = "Cancel"
-                }
-            ]);
-        }
     }
 
     [RelayCommand]
