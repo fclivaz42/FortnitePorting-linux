@@ -476,24 +476,7 @@ public partial class TimeWasterViewModel(AudioPlaybackService audio) : ViewModel
     
     private void InitAudio(ref WaveOutEvent? waveOut, LoopStream source, out LoopStream? activeStream)
     {
-        waveOut?.Stop();
-        waveOut?.Dispose();
-
         activeStream = source;
-        var output = audio.CreateOutputDevice();
-        waveOut = output;
-
-        TaskService.Run(async () =>
-        {
-            source.Position = 0;
-            output.Init(source);
-            output.Play();
-
-            while (output.PlaybackState == PlaybackState.Playing)
-            {
-                await Task.Delay(25);
-            }
-        });
     }
 
     private void OnOutputDeviceChanged()
