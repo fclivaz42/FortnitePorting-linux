@@ -13,8 +13,6 @@ namespace FortnitePorting.Controls.Assets;
 
 public partial class AssetVideoPreview : UserControl
 {
-    private static readonly Lazy<LibVLC> SharedLibVLC = new(CreateLibVLC);
-
     [AvaStyledProperty] private string _cosmeticId = string.Empty;
     [AvaDirectProperty] private bool _isVideoReady;
 
@@ -157,50 +155,16 @@ public partial class AssetVideoPreview : UserControl
 
     private void StartPlayback(string url)
     {
-        _frameSource = new AssetVideoFrameSource(FrameImage, OnFramePresented);
-        _frameSource.Active = true;
-
-        _mediaPlayer = new MediaPlayer(SharedLibVLC.Value)
-        {
-            EnableHardwareDecoding = false,
-            Mute = false,
-            Volume = 100
-        };
-        _mediaPlayer.SetVideoFormatCallbacks(_frameSource.FormatCallback, _frameSource.CleanupCallback);
-        _mediaPlayer.SetVideoCallbacks(_frameSource.LockCallback, null, _frameSource.DisplayCallback);
-        _mediaPlayer.EndReached += OnEndReached;
-
-        _media = new Media(SharedLibVLC.Value, new Uri(url),
-            ":input-repeat=65535",
-            ":network-caching=300");
-        _mediaPlayer.Play(_media);
     }
 
     private void OnFramePresented()
     {
-        if (!IsVideoReady)
-            IsVideoReady = true;
     }
 
     private void OnEndReached(object? sender, EventArgs e)
     {
         TaskService.Run(() =>
         {
-            if (_mediaPlayer is null) return;
-
-            _mediaPlayer.Position = 0;
-            _mediaPlayer.Play();
         });
-    }
-
-    private static LibVLC CreateLibVLC()
-    {
-        Core.Initialize();
-        return new LibVLC(false,
-            "--quiet",
-            "--verbose=-1",
-            "--no-video-title-show",
-            "--no-video-on-top"
-            );
     }
 }
