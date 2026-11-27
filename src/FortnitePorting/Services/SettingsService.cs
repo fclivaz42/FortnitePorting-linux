@@ -25,7 +25,10 @@ public partial class SettingsService : ObservableObject, IService
 
     public SettingsService()
     {
-        DirectoryPath.Create();
+		if (!DirectoryPath.Exists)
+			DirectoryPath.Create();
+		if (!FilePath.Exists)
+			File.Create(FilePath.FullName);
     }
     
     public void Load()

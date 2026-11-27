@@ -200,7 +200,7 @@ public partial class AssetVideoPreview : UserControl
             "--quiet",
             "--verbose=-1",
             "--no-video-title-show",
-            "--no-video-on-top",
-            "--avcodec-hw=none");
+            "--no-video-on-top"
+            );
     }
 }
