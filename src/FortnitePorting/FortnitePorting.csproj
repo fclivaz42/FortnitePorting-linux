@@ -68,13 +68,13 @@
     </ItemGroup>
 
     <PropertyGroup>
-        <EmbedUpdater Condition="'$(EmbedUpdater)' == '' and '$(Configuration)' == 'Release'">true</EmbedUpdater>
+        <EmbedUpdater Condition="'$(EmbedUpdater)' == '' and '$(Configuration)' == 'Release' and $([MSBuild]::IsOSPlatform('Windows')) == 'true'">true</EmbedUpdater>
         <UpdaterProject>$(MSBuildProjectDirectory)\..\FortnitePorting.Updater\FortnitePorting.Updater.csproj</UpdaterProject>
         <UpdaterPublishDir>$(MSBuildProjectDirectory)\obj\updater\$(Configuration)\</UpdaterPublishDir>
         <UpdaterExePath>$(UpdaterPublishDir)FortnitePorting.Updater.exe</UpdaterExePath>
     </PropertyGroup>
 
-    <ItemGroup Condition="'$(EmbedUpdater)' == 'true'">
+    <ItemGroup Condition="'$(EmbedUpdater)' == 'true' and $([MSBuild]::IsOSPlatform('Windows')) == 'true'">
         <EmbeddedResource Include="$(UpdaterExePath)" LogicalName="FortnitePorting.Updater.exe" />
     </ItemGroup>
 

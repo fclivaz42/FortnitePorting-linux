@@ -28,7 +28,7 @@ using Serilog;
 
 namespace FortnitePorting.Services;
 
-public class AppService(UpdateService updates) : IService
+public class AppService : IService
 {
     public IClassicDesktopStyleApplicationLifetime Lifetime;
     public IStorageProvider StorageProvider => Lifetime.MainWindow!.StorageProvider;
@@ -67,27 +67,7 @@ public class AppService(UpdateService updates) : IService
 
     private async Task StartAsync()
     {
-        var hasUpdate = !Globals.IsDevBuild && await TryCheckForUpdateAsync();
-        await TaskService.RunDispatcherAsync(() =>
-        {
-            if (hasUpdate)
-                ShowUpdateWindow();
-            else
-                ShowMainWindow();
-        });
-    }
-
-    private async Task<bool> TryCheckForUpdateAsync()
-    {
-        try
-        {
-            return await updates.CheckForUpdateAsync();
-        }
-        catch (Exception exception)
-        {
-            Log.Error(exception, "Update check failed");
-            return false;
-        }
+        await TaskService.RunDispatcherAsync(ShowMainWindow);
     }
 
     public void ShowMainWindow()
@@ -108,12 +88,6 @@ public class AppService(UpdateService updates) : IService
         Start(Lifetime.Args ?? []);
     }
 
-    private void ShowUpdateWindow()
-    {
-        var window = new UpdateWindow();
-        Lifetime.MainWindow = window;
-        window.Show();
-    }
     
     public async Task ReloadInstallationAsync()
     {
