@@ -54,3 +54,50 @@ Verification:
 - Minor character-specific pose differences remain.
 
 Verified: 2026-12-31.
+
+## CUE4Parse compatibility
+
+Original revision:
+bd2dc090b490f8ac60441796a756c35ec3f65882
+
+Corrected revision:
+6c7da19477a230874e8bd76bdb09865b5e3e9117
+
+The corrected revision is also used by the official
+Fortnite Porting v4.4.1 release.
+
+The original revision produced archive-reading errors,
+arithmetic overflows and out-of-memory termination while
+registering Fortnite 44.10 archives.
+
+The updated dependency corrected the parser failure.
+Successful animation import and playback were subsequently
+verified.
+
+The dependency revision is recorded in the local Git branch.
+
+## Native Linux build
+
+Requirements verified:
+- Manjaro Linux, x86-64
+- .NET SDK 10.0.116
+
+From the repository root:
+
+    git submodule update --init --recursive
+
+    dotnet build src/FortnitePorting/FortnitePorting.csproj \
+        --configuration Release \
+        --runtime linux-x64 \
+        --no-self-contained \
+        -p:PublishSingleFile=false \
+        -p:EmbedUpdater=false \
+        '-clp:ErrorsOnly;Summary'
+
+Launch:
+
+    dotnet src/FortnitePorting/bin/Release/net10.0/linux-x64/FortnitePorting.dll
+
+The native build succeeds with zero compilation errors.
+Windows-specific API warnings remain.
+
